@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación XV Años - Zoe Yoalin</title>
+    <style>
+        /* Importación de tipografías premium */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap');
+
+        :root {
+            --color-text: #4a4a4a;
+            --color-accent: #c5a059; /* Tono dorado elegante */
+            --bg-gradient: radial-gradient(circle at top, #fff9f5 0%, #f4e8e1 50%, #e6d3c8 100%);
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            
+            --font-title: 'Cinzel', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-text: 'Montserrat', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #e6d3c8;
+            background-image: var(--bg-gradient);
+            color: var(--color-text);
+            font-family: var(--font-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Contenedor principal imitando formato móvil vertical */
+        .invitation-container {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Títulos y textos */
+        h1.pre-title {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        h2.main-name {
+            font-family: var(--font-script);
+            font-size: 4.8rem;
+            line-height: 1.1;
+            margin: 0.5rem 0 0;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        h3.last-name {
+            font-family: var(--font-title);
+            font-size: 1rem;
+            letter-spacing: 3px;
+            color: #5a5a5a;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        /* --- FOTO PRINCIPAL (Arco) --- */
+        .main-photo-frame {
+            position: relative;
+            margin: 1.5rem auto;
+            width: 85%;
+            max-width: 320px;
+            aspect-ratio: 3/4;
+            padding: 6px;
+            background: var(--gold-gradient);
+            border-radius: 150px 150px 10px 10px;
+            box-shadow: 0 15px 35px rgba(197, 160, 89, 0.2);
+        }
+
+        .main-photo-frame img {
+            width: 100%; height: 100%; object-fit: cover;
+            border-radius: 144px 144px 4px 4px; border: 3px solid #fff;
+        }
+
+        /* --- MARIPOSAS FLOTANTES Y DESTELLOS --- */
+        .butterfly {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.8;
+            animation: float 4s infinite ease-in-out;
+            filter: drop-shadow(0 2px 4px rgba(197,160,89,0.3));
+        }
+        .b1 { top: -20px; right: -15px; animation-delay: 0s; transform: rotate(15deg); }
+        .b2 { bottom: 20px; left: -25px; animation-delay: 1.5s; font-size: 2.2rem; transform: rotate(-25deg) scaleX(-1); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(15deg); }
+            50% { transform: translateY(-15px) rotate(20deg); }
+        }
+
+        .sparkle {
+            position: absolute; color: var(--color-accent); font-size: 1.5rem;
+            animation: twinkle 2s infinite alternate ease-in-out;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+        .s1 { top: 10%; left: -10%; font-size: 2rem; }
+        .s2 { top: 50%; right: -5%; font-size: 1.2rem; animation-delay: 1s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .quote {
+            font-style: italic; font-weight: 300; font-size: 0.95rem;
+            line-height: 1.6; margin: 2rem 0; color: #5a5a5a;
+        }
+
+        /* Divisor Decorativo */
+        .divider {
+            height: 1px; width: 80%; margin: 2rem auto;
+            background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+            position: relative;
+        }
+        .divider::after {
+            content: '✧'; position: absolute; top: -12px; left: 50%;
+            transform: translateX(-50%); color: var(--color-accent);
+            font-size: 1.2rem; background: #f1e4dc; padding: 0 10px;
+        }
+
+        /* --- CONTADOR REGRESIVO --- */
+        .countdown-container {
+            display: flex; justify-content: center; gap: 10px; margin: 1.5rem 0;
+        }
+        .countdown-box {
+            background: rgba(255,255,255,0.7);
+            border: 1px solid var(--color-accent);
+            border-radius: 8px; padding: 10px; width: 65px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+        .countdown-number { font-family: var(--font-title); font-size: 1.5rem; color: var(--color-accent); }
+        .countdown-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px; color: #5a5a5a; margin-top: 5px; }
+
+        .date-box { padding: 1rem 0; margin: 1.5rem 0; }
+        .date { font-family: var(--font-title); font-size: 1.4rem; letter-spacing: 2px; color: #333; margin-bottom: 0.5rem; text-transform: uppercase; }
+        .time { font-weight: 300; letter-spacing: 1px; font-size: 1.1rem; }
+
+        /* --- GALERÍA SECUNDARIA (Círculos) --- */
+        .gallery-section { display: flex; justify-content: center; gap: 1rem; margin: 1.5rem 0; }
+        .gallery-photo {
+            width: 110px; height: 110px; padding: 4px;
+            background: var(--gold-gradient); border-radius: 50%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .gallery-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid #fff; }
+
+        /* Secciones de Detalles */
+        .section-title {
+            font-family: var(--font-title); font-size: 1.2rem; letter-spacing: 3px;
+            color: var(--color-accent); margin: 2.5rem 0 1.5rem; text-transform: uppercase;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .section-title::before, .section-title::after {
+            content: ''; height: 1px; width: 20px; background-color: var(--color-accent); margin: 0 15px;
+        }
+
+        .detail-card {
+            background: rgba(255, 255, 255, 0.65); padding: 1.8rem 1.5rem;
+            border-radius: 12px; margin-bottom: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.03); border: 1px solid rgba(255, 255, 255, 0.9);
+            position: relative; overflow: hidden;
+        }
+        .detail-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--gold-gradient); }
+        .detail-card h3 { font-family: var(--font-title); font-size: 1.1rem; margin-bottom: 1rem; color: #333; }
+        .detail-card p { font-size: 0.9rem; line-height: 1.6; font-weight: 400; margin-bottom: 0.4rem; }
+        .highlight { font-weight: 500; color: var(--color-accent); font-size: 1rem; margin-top: 5px; }
+
+        /* --- NUEVA GALERÍA POLAROID --- */
+        .polaroid-gallery {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin: 2rem 0;
+        }
+        .polaroid {
+            background: #fff; padding: 10px 10px 30px 10px; width: 45%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08); border-radius: 2px;
+            transition: transform 0.3s ease;
+        }
+        .polaroid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+        .polaroid:nth-child(1) { transform: rotate(-5deg); }
+        .polaroid:nth-child(2) { transform: rotate(4deg); margin-top: 20px;}
+        .polaroid:nth-child(3) { transform: rotate(-2deg); width: 80%; margin-top: 10px;}
+        .polaroid:hover { transform: scale(1.05) rotate(0deg); z-index: 10; }
+
+        .btn {
+            display: inline-block; padding: 12px 25px; margin-top: 15px;
+            background: var(--gold-gradient); color: #fff; text-decoration: none;
+            border-radius: 30px; font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 1.5px; font-weight: 500;
+            box-shadow: 0 8px 20px rgba(191, 149, 63, 0.4); border: none;
+        }
+
+        .footer {
+            font-family: var(--font-script); font-size: 2.8rem; color: var(--color-accent);
+            margin: 3rem 0 1rem; line-height: 1; text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-container">
+        <div class="content-section">
+            <h1 class="pre-title">Mis XV Años</h1>
+            <h2 class="main-name">Zoe Yoalin</h2>
+            <h3 class="last-name">Rodriguez Coyote</h3>
+
+            <!-- FOTO PRINCIPAL -->
+            <div class="main-photo-frame">
+                <!-- Cambia el link de abajo por la foto de Zoe -->
+                <img src="https://images.unsplash.com/photo-1549471013-3364d73206c0?auto=format&fit=crop&w=400&q=80" alt="Zoe Yoalin XV">
+                
+                <div class="butterfly b1">🦋</div>
+                <div class="butterfly b2">🦋</div>
+                <div class="sparkle s1">✨</div>
+                <div class="sparkle s2">✨</div>
+            </div>
+            
+            <p class="quote">"Hay momentos que permanecen para siempre en el corazón. Me encantaría compartir contigo este día tan especial."</p>
+            
+            <div class="divider"></div>
+
+            <div class="date-box">
+                <div class="date">19 de Septiembre de 2026</div>
+            </div>
+
+            <!-- CONTADOR REGRESIVO -->
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-box"><div class="countdown-number" id="days">00</div><div class="countdown-label">Días</div></div>
+                <div class="countdown-box"><div class="countdown-number" id="hours">00</div><div class="countdown-label">Horas</div></div>
+                <div class="countdown-box"><div class="countdown-number" id="minutes">00</div><div class="countdown-label">Min</div></div>
+                <div class="countdown-box"><div class="countdown-number" id="seconds">00</div><div class="countdown-label">Seg</div></div>
+            </div>
+
+            <!-- FOTOS SECUNDARIAS (Circulares) -->
+            <div class="gallery-section">
+                <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=300&q=80" alt="Detalle 1"></div>
+                <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1596450514735-111a2fe02935?auto=format&fit=crop&w=300&q=80" alt="Detalle 2"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Ceremonia -->
+            <h3 class="section-title">Ceremonia Religiosa</h3>
+            <div class="detail-card">
+                <h3>Parroquia Nuestra Señora de Guadalupe</h3>
+                <p>16 de Septiembre 25, Cd Cooperativa Cruz Azul</p>
+                <p>42840 San Miguel Vindho, Hgo.</p>
+                <p class="highlight">Hora: 3:00 PM</p>
+                <a href="https://maps.google.com/?q=Parroquia+Nuestra+Señora+de+Guadalupe+San+Miguel+Vindho" target="_blank" class="btn">Ver Mapa</a>
+            </div>
+
+            <!-- Recepción -->
+            <h3 class="section-title">Recepción</h3>
+            <div class="detail-card">
+                <h3>Salón Grand Versalles</h3>
+                <p>42843, La Romera</p>
+                <p>42843 Hgo.</p>
+                <p class="highlight">Hora: 5:00 PM</p>
+                <a href="https://maps.google.com/?q=Salon+Grand+Versalles+La+Romera+Hidalgo" target="_blank" class="btn">Ver Mapa</a>
+            </div>
+
+            <!-- Padres -->
+            <h3 class="section-title">En compañía de mis padres</h3>
+            <div class="detail-card">
+                <p>Jannay Oscar Rodriguez Luna</p>
+                <p>&</p>
+                <p>Griselda Coyote Neri</p>
+            </div>
+            
+            <!-- Padrinos (Se mantienen editables por si decides agregarlos) -->
+            <h3 class="section-title">Mis Padrinos</h3>
+            <div class="detail-card">
+                <p>[NOMBRE DEL PADRINO]</p>
+                <p>[NOMBRE DE LA MADRINA]</p>
+            </div>
+
+            <!-- GALERÍA POLAROID -->
+            <h3 class="section-title">Mis Recuerdos</h3>
+            <div class="polaroid-gallery">
+                <div class="polaroid"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=300&q=80" alt="Foto 4"></div>
+                <div class="polaroid"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=300&q=80" alt="Foto 5"></div>
+                <div class="polaroid"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=500&q=80" alt="Foto 6"></div>
+            </div>
+
+            <!-- RSVP -->
+            <h3 class="section-title">Asistencia</h3>
+            <div class="detail-card">
+                <p>Favor de confirmar asistencia antes del:</p>
+                <p class="highlight">[FECHA LÍMITE]</p>
+                <br>
+                <p>WhatsApp: [TU NÚMERO AQUÍ]</p>
+                <a href="#" class="btn">Confirmar Asistencia</a>
+            </div>
+
+            <div class="footer">
+                ¡Será un honor contar<br>con tu presencia!
+            </div>
+        </div>
+    </div>
+
+    <!-- Script para el Contador Regresivo -->
+    <script>
+        // Fecha del evento: 19 de Septiembre de 2026 a las 15:00 (3 PM)
+        const eventDate = new Date("September 19, 2026 15:00:00").getTime();
+
+        const countdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.getElementById("countdown").innerHTML = "<div class="highlight" style='font-size:1.5rem;'>¡Llegó el gran día!</div>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (10Aquí tienes el código actualizado con todos los datos de **Zoe Yoalin**, sus padres, y los lugares y horarios exactos de la ceremonia y recepción. 
+
+Además, he subido el nivel del diseño agregando:
+1.  **Una nueva galería de fotos asimétrica (Grid)**: Un espacio con 3 fotografías adicionales en un acomodo moderno.
+2.  **Animación de mariposas**: Mariposas en tonos dorados/oro rosado que flotan suavemente por la invitación.
+3.  **Línea de tiempo (Itinerario)**: Iconos minimalistas para resaltar los horarios (3:00 pm y 5:00 pm).
+4.  **Tipografía ajustada**: El nombre "Zoe Yoalin" destaca en grande, y sus apellidos acompañan sutilmente debajo para mantener la elegancia.
+
+Guarda el siguiente código en tu archivo `.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación XV Años - Zoe Yoalin Rodriguez Coyote</title>
+    <style>
+        /* Importación de tipografías premium */
+        @import url('[https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap](https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap)');
+
+        :root {
+            --color-text: #4a4a4a;
+            --color-accent: #c5a059; /* Dorado elegante */
+            --bg-gradient: radial-gradient(circle at top, #fff9f5 0%, #f4e8e1 50%, #e6d3c8 100%);
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --rose-gold: #b76e79;
+            
+            --font-title: 'Cinzel', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-text: 'Montserrat', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #e6d3c8;
+            background-image: var(--bg-gradient);
+            color: var(--color-text);
+            font-family: var(--font-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Contenedor principal */
+        .invitation-container {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animación de Mariposas Flotantes */
+        .butterfly {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out alternate;
+            z-index: 2;
+            filter: drop-shadow(0 2px 4px rgba(197, 160, 89, 0.4));
+        }
+        .b1 { top: 15%; left: 5%; font-size: 1.8rem; animation-duration: 7s; }
+        .b2 { top: 45%; right: 5%; font-size: 1.2rem; animation-duration: 5s; transform: scaleX(-1); }
+        .b3 { bottom: 10%; left: 10%; font-size: 1.6rem; animation-duration: 8s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            100% { transform: translateY(-20px) translateX(15px) rotate(10deg); }
+        }
+
+        .content-section {
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Títulos */
+        h1.pre-title {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        h2.main-name {
+            font-family: var(--font-script);
+            font-size: 4.8rem;
+            line-height: 1;
+            margin: 0.5rem 0 0;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .last-names {
+            font-family: var(--font-title);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: #7a6b63;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- FOTO PRINCIPAL --- */
+        .main-photo-frame {
+            position: relative;
+            margin: 1rem auto 2rem;
+            width: 85%;
+            max-width: 320px;
+            aspect-ratio: 3/4;
+            padding: 6px;
+            background: var(--gold-gradient);
+            border-radius: 150px 150px 10px 10px; 
+            box-shadow: 0 15px 35px rgba(197, 160, 89, 0.2);
+        }
+
+        .main-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 144px 144px 4px 4px; 
+            border: 3px solid #fff;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: var(--color-accent);
+            animation: twinkle 2s infinite alternate ease-in-out;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+        .s1 { top: 10%; left: -5%; font-size: 2rem; }
+        .s2 { bottom: 15%; right: -5%; font-size: 1.5rem; animation-delay: 0.5s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- NUEVA GALERÍA ASIMÉTRICA --- */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 150px 150px;
+            gap: 10px;
+            margin: 2rem 0;
+        }
+
+        .grid-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .img-large {
+            grid-row: span 2;
+        }
+
+        .quote {
+            font-style: italic;
+            font-weight: 300;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 2rem 0;
+            color: #5a5a5a;
+        }
+
+        .divider {
+            height: 2px;
+            width: 80%;
+            margin: 2rem auto;
+            background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+            position: relative;
+        }
+        .divider::after {
+            content: '✧';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--color-accent);
+            font-size: 1.2rem;
+            background: #f1e4dc;
+            padding: 0 10px;
+        }
+
+        .date-box {
+            padding: 1rem 0;
+            margin: 1.5rem 0;
+        }
+
+        .date {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            color: #333;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        /* Tarjetas de información */
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            color: var(--color-accent);
+            margin: 2.5rem 0 1.5rem;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-title::before, .section-title::after {
+            content: '';
+            height: 1px;
+            width: 20px;
+            background-color: var(--color-accent);
+            margin: 0 15px;
+        }
+
+        .detail-card {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1.8rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            position: relative;
+        }
+
+        .detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--gold-gradient);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .detail-card h3 {
+            font-family: var(--font-title);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .detail-card p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            font-weight: 400;
+            margin-bottom: 0.4rem;
+        }
+
+        .highlight {
+            font-weight: 500;
+            color: var(--color-accent);
+            font-size: 1.1rem;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin-top: 15px;
+            background: var(--gold-gradient);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-family: var(--font-text);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(191, 149, 63, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(191, 149, 63, 0.5);
+        }
+
+        .qr-placeholder {
+            width: 140px;
+            height: 140px;
+            margin: 2rem auto;
+            border: 2px dashed var(--color-accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-accent);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer {
+            font-family: var(--font-script);
+            font-size: 2.5rem;
+            color: var(--color-accent);
+            margin: 3rem 0 1rem;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-container">
+        <!-- Mariposas animadas -->
+        <div class="butterfly b1">🦋</div>
+        <div class="butterfly b2">🦋</div>
+        <div class="butterfly b3">🦋</div>
+        
+        <div class="content-section">
+            <h1 class="pre-title">Mis XV Años</h1>
+            <h2 class="main-name">Zoe Yoalin</h2>
+            <div class="last-names">Rodriguez Coyote</div>
+
+            <!-- FOTO PRINCIPAL -->
+            <div class="main-photo-frame">
+                <!-- Reemplaza la URL por la foto principal de Zoe -->
+                <img src="[https://images.unsplash.com/photo-1549471013-3364d73206c0?auto=format&fit=crop&w=400&q=80](https://images.unsplash.com/photo-1549471013-3364d73206c0?auto=format&fit=crop&w=400&q=80)" alt="Zoe Yoalin">
+                <div class="sparkle s1">✨</div>
+                <div class="sparkle s2">✨</div>
+            </div>
+            
+            <p class="quote">"Hay momentos que permanecen para siempre en el corazón. Me encantaría compartir contigo este día tan especial."</p>
+            
+            <div class="divider"></div>
+
+            <div class="date-box">
+                <div class="date">19 de Septiembre de 2026</div>
+            </div>
+
+            <!-- GALERÍA DE FOTOS ASIMÉTRICA -->
+            <h3 class="section-title">Mis Recuerdos</h3>
+            <div class="photo-grid">
+                <!-- Foto Vertical Grande -->
+                <img src="[https://images.unsplash.com/photo-1596450514735-111a2fe02935?auto=format&fit=crop&w=400&q=80](https://images.unsplash.com/photo-1596450514735-111a2fe02935?auto=format&fit=crop&w=400&q=80)" class="grid-img img-large" alt="Sesión 1">
+                <!-- 2 Fotos Cuadradas Pequeñas -->
+                <img src="[https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=300&q=80](https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=300&q=80)" class="grid-img" alt="Sesión 2">
+                <img src="[https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=300&q=80](https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=300&q=80)" class="grid-img" alt="Sesión 3">
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Padres -->
+            <h3 class="section-title">En compañía de mis padres</h3>
+            <div class="detail-card">
+                <p>Jannay Oscar Rodriguez Luna</p>
+                <p>Griselda Coyote Neri</p>
+                
+                <br>
+                <p><strong>Mis Padrinos</strong></p>
+                <p>[NOMBRE DEL PADRINO]</p>
+                <p>[NOMBRE DE LA MADRINA]</p>
+            </div>
+
+            <!-- Ceremonia -->
+            <h3 class="section-title">Ceremonia Religiosa</h3>
+            <div class="detail-card">
+                <h3>Parroquia Nuestra Señora de Guadalupe</h3>
+                <p>16 de Sept 25, Cd Cooperativa Cruz Azul,<br>42840 San Miguel Vindho, Hgo.</p>
+                <p class="highlight">🕒 3:00 PM</p>
+                <a href="#" class="btn">Ver Mapa</a>
+            </div>
+
+            <!-- Recepción -->
+            <h3 class="section-title">Recepción</h3>
+            <div class="detail-card">
+                <h3>Salón Grand Versalles</h3>
+                <p>42843, La Romera,<br>42843 Hgo.</p>
+                <p class="highlight">🥂 5:00 PM</p>
+                <a href="#" class="btn">Ver Mapa</a>
+            </div>
+
+            <!-- Detalles del Evento -->
+            <h3 class="section-title">Detalles</h3>
+            <div class="detail-card">
+                <p><strong>Código de Vestimenta</strong></p>
+                <p class="highlight">👗👔 [FORMAL / ELEGANTE]</p>
+                <br>
+                <p><strong>Mesa de Regalos</strong></p>
+                <p>[INFORMACIÓN DE MESA DE REGALOS]</p>
+            </div>
+
+            <!-- RSVP -->
+            <h3 class="section-title">Asistencia</h3>
+            <div class="detail-card">
+                <p>Favor de confirmar antes del:</p>
+                <p class="highlight">📅 [FECHA LÍMITE]</p>
+                <a href="#" class="btn">Confirmar Asistencia</a>
+            </div>
+
+            <div class="qr-placeholder">
+                [Espacio para<br>Código QR]
+            </div>
+
+            <div class="footer">
+                ¡Será un honor contar<br>con tu presencia!
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
